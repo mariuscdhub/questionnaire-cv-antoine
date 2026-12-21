@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questionnaire CV · Antoine FEIL</title>
+<style>
+  :root {
+    --navy: #16324f;
+    --navy-2: #1f4267;
+    --gold: #a37e2e;
+    --gold-soft: #f3ead6;
+    --ink: #22303f;
+    --muted: #5d6b7a;
+    --line: #e3e8ed;
+    --bg: #f1f4f7;
+    --card: #ffffff;
+    --soft: #f5f8fb;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  button, input, textarea { font: inherit; }
+  button { cursor: pointer; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    background:
+      radial-gradient(1100px 380px at 88% -10%, rgba(163, 126, 46, 0.34), transparent 62%),
+      linear-gradient(135deg, #122a43 0%, #16324f 48%, #1f4267 100%);
+    color: #fff;
+    padding: 34px 20px 62px;
+  }
+  .hero-inner { max-width: 780px; margin: 0 auto; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-size: 11.5px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase;
+    color: #e2c98d;
+  }
+  .eyebrow::before { content: ""; width: 22px; height: 2px; background: #e2c98d; border-radius: 2px; }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    font-size: clamp(30px, 5vw, 42px);
+    line-height: 1.1;
+    letter-spacing: 0.2px;
+    margin: 16px 0 12px;
+    color: #ffffff;
+  }
+  h1 em { font-style: normal; color: #e2c98d; }
+  .hero p.lead { margin: 0; max-width: 620px; color: #d5dfea; font-size: 16px; line-height: 1.55; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 12.5px; font-weight: 600; color: #e8eef5; letter-spacing: 0.2px;
+  }
+  .chip svg { width: 14px; height: 14px; flex: none; }
+
+  /* ---------- CONTENU ---------- */
+  main { max-width: 780px; margin: -30px auto 0; padding: 0 16px 150px; position: relative; }
+  .note {
+    display: flex; gap: 10px; align-items: flex-start;
+    background: #fffaf0; border: 1px solid #ecdcb8; color: #5d4a1f;
+    border-radius: 14px; padding: 13px 16px; font-size: 13.5px;
+    box-shadow: 0 6px 18px rgba(22, 50, 79, 0.08);
+  }
+  .note svg { flex: none; width: 18px; height: 18px; margin-top: 1px; color: var(--gold); }
+  .note b { color: #4a3a15; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid #e6ebf0;
+    border-radius: var(--radius);
+    padding: 26px 28px 12px;
+    margin-top: 18px;
+    box-shadow: 0 1px 2px rgba(22, 50, 79, 0.04), 0 10px 28px rgba(22, 50, 79, 0.05);
+    animation: rise 0.5s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+  }
+  .card:nth-of-type(2) { animation-delay: 0.04s; }
+  .card:nth-of-type(3) { animation-delay: 0.08s; }
+  .card:nth-of-type(4) { animation-delay: 0.12s; }
+  .card:nth-of-type(5) { animation-delay: 0.16s; }
+  .card:nth-of-type(6) { animation-delay: 0.2s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .card { animation: none; } html { scroll-behavior: auto; } }
+
+  .card-head { display: flex; align-items: flex-start; gap: 14px; flex-wrap: wrap; padding-bottom: 8px; }
+  .sec-num {
+    flex: none; width: 42px; height: 42px; border-radius: 12px;
+    background: var(--navy); color: #fff;
+    display: grid; place-items: center;
+    font-weight: 700; font-size: 14px; letter-spacing: 0.4px;
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18);
+  }
+  .card-titles { flex: 1 1 240px; min-width: 0; }
+  .card h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px; line-height: 1.2; color: var(--navy);
+    margin: 3px 0 5px; letter-spacing: 0.1px;
+  }
+  .sec-intro { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+  .tag {
+    flex: none; display: inline-flex; align-items: center; gap: 6px;
+    background: var(--gold-soft); color: #775a1d;
+    border: 1px solid #ecd9ae; border-radius: 999px;
+    padding: 5px 11px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.3px;
+    white-space: nowrap; margin-top: 4px;
+  }
+  .tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+
+  /* ---------- QUESTIONS ---------- */
+  .q { border: 0; margin: 0; padding: 19px 0 5px; min-width: 0; }
+  .q + .q { border-top: 1px solid #eef2f5; }
+  .q-label {
+    display: block; padding: 0; font-weight: 600; font-size: 15px; color: #1a2837; line-height: 1.45;
+  }
+  .qnum {
+    display: inline-block; min-width: 30px;
+    color: var(--gold); font-weight: 700; font-size: 12.5px; letter-spacing: 0.5px;
+    transform: translateY(-1px);
+  }
+  .q-help { margin: 4px 0 0 30px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+  .opts { display: flex; flex-direction: column; gap: 8px; margin-top: 11px; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 11px;
+    padding: 10px 13px; min-height: 44px;
+    border: 1px solid #dde4ea; border-radius: 11px; background: #ffffff;
+    cursor: pointer; font-size: 14.5px; line-height: 1.4; color: #2b3947;
+    transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+  }
+  .opt:hover { border-color: #b9c7d5; background: #fafcfd; }
+  .opt input[type="radio"], .opt input[type="checkbox"] {
+    flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--navy); cursor: pointer;
+  }
+  .opt:has(input:checked) {
+    border-color: var(--navy); background: #f1f6fb;
+    box-shadow: inset 3px 0 0 var(--gold);
+  }
+  .opt:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  .field {
+    display: block; width: 100%;
+    margin-top: 11px; padding: 11px 13px;
+    border: 1px solid #d6dee6; border-radius: 11px; background: #fbfcfd;
+    color: #1c2a38; font-size: 15px; line-height: 1.5;
+    transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+  }
+  .field::placeholder { color: #93a1af; }
+  .field:hover { border-color: #b9c7d5; }
+  .field:focus { outline: none; border-color: var(--navy); background: #fff; box-shadow: 0 0 0 3px rgba(22, 50, 79, 0.13); }
+  textarea.field { resize: vertical; min-height: 86px; }
+
+  .other-input { display: none; margin-top: 2px; }
+  .other-input.show { display: block; }
+
+  .q:last-child { padding-bottom: 12px; }
+
+  /* ---------- PIED DE PAGE ---------- */
+  .foot { display: flex; justify-content: center; margin-top: 26px; }
+  .link-btn {
+    background: none; border: 0; color: #6b7a89; font-size: 13px; padding: 8px 12px; border-radius: 8px;
+  }
+  .link-btn:hover { color: #8a2f2f; background: rgba(138, 47, 47, 0.06); }
+
+  /* ---------- BARRE FIXE ---------- */
+  .dock {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    background: rgba(255, 255, 255, 0.94);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-top: 1px solid #dde4ea;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -8px 28px rgba(22, 50, 79, 0.08);
+  }
+  .dock-inner { max-width: 748px; margin: 0 auto; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .progress-box { flex: 1 1 180px; min-width: 0; }
+  .progress-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 7px; }
+  .progress-text { font-size: 13.5px; font-weight: 700; color: var(--navy); white-space: nowrap; }
+  .progress-text b { color: var(--gold); }
+  .progress-hint { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .track { height: 6px; background: #e4e9ee; border-radius: 999px; overflow: hidden; }
+  .fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #a37e2e, #16324f); transition: width 0.35s cubic-bezier(0.22, 0.8, 0.3, 1); }
+  .actions { display: flex; gap: 10px; flex: 0 0 auto; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border-radius: 999px; padding: 11px 20px; font-size: 14.5px; font-weight: 700; letter-spacing: 0.15px;
+    border: 1px solid transparent; transition: background 0.15s, border-color 0.15s, transform 0.1s, box-shadow 0.15s;
+    white-space: nowrap;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .btn svg { width: 17px; height: 17px; flex: none; }
+  .btn-ghost { background: #fff; border-color: #cdd7e0; color: var(--navy); }
+  .btn-ghost:hover { border-color: var(--navy); background: #f7fafc; }
+  .btn-primary { background: var(--navy); color: #fff; box-shadow: 0 6px 16px rgba(22, 50, 79, 0.25); }
+  .btn-primary:hover { background: var(--navy-2); }
+  .btn-primary.done { background: #1f6b4a; box-shadow: 0 6px 16px rgba(31, 107, 74, 0.25); }
+  @media (max-width: 560px) {
+    .actions { flex: 1 1 100%; }
+    .actions .btn { flex: 1; padding-left: 12px; padding-right: 12px; }
+    .progress-box { flex-basis: 100%; }
+    .card { padding: 22px 18px 8px; }
+    .q-help { margin-left: 0; }
+    .hero { padding: 28px 20px 56px; }
+  }
+
+  /* ---------- APERÇU ---------- */
+  dialog.preview {
+    border: none; padding: 0; border-radius: 18px;
+    width: min(720px, calc(100% - 28px)); max-height: 88vh;
+    background: #fff; color: var(--ink);
+    box-shadow: 0 24px 70px rgba(10, 24, 40, 0.35);
+    overflow: hidden;
+  }
+  dialog.preview::backdrop { background: rgba(11, 23, 36, 0.55); backdrop-filter: blur(2px); }
+  dialog.preview[open] { display: flex; flex-direction: column; }
+  .pv-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+  .pv-head h3 { margin: 0; font-family: Georgia, serif; font-size: 19px; color: var(--navy); }
+  .pv-close { border: 0; background: #eef2f5; color: var(--navy); width: 34px; height: 34px; border-radius: 50%; font-size: 18px; line-height: 1; display: grid; place-items: center; }
+  .pv-close:hover { background: #e2e8ee; }
+  .pv-sub { margin: 0; padding: 9px 20px; font-size: 12.5px; color: var(--muted); background: #f7f9fb; border-bottom: 1px solid var(--line); }
+  #previewText {
+    flex: 1 1 auto; width: 100%; min-height: 300px; height: 52vh; border: 0; padding: 16px 20px;
+    background: #fbfcfd; color: #1c2a38; font-size: 13.5px; line-height: 1.55; resize: none; outline: none;
+  }
+  .pv-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 13px 20px; border-top: 1px solid var(--line); background: #fff; }
+
+  /* ---------- TOAST ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: 104px; z-index: 60;
+    transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
+    background: #16324f; color: #fff; padding: 12px 18px; border-radius: 12px;
+    font-size: 14px; font-weight: 600; box-shadow: 0 12px 30px rgba(10, 24, 40, 0.3);
+    transition: opacity 0.2s, transform 0.2s; max-width: calc(100% - 32px); text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast.warn { background: #7a3b1d; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">Questionnaire CV · Antoine FEIL</span>
+    <h1>Complétons le CV <em>d’Antoine</em>.</h1>
+    <p class="lead">
+      Réponds avec tes mots, sans en faire trop : chaque détail vérifié nous permet de muscler
+      la section projets, les compétences et les centres d’intérêt. Tu peux t’arrêter et revenir plus tard.
+    </p>
+    <div class="chips">
+      <span class="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        5 minutes environ
+      </span>
+      <span class="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>
+        <span id="chipTotal">31 questions</span>
+      </span>
+      <span class="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        Réponses gardées sur cet appareil
+      </span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="note" role="note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3L12 3z"/><path d="M12 10v4"/><path d="M12 17.2v.2"/></svg>
+    <div><b>Questionnaire basé sur la grille d’évaluation de l’IUT.</b> Aucune réponse n’est obligatoire et rien n’est envoyé sur Internet : tout reste dans ton navigateur. À la fin, le bouton <b>Copier</b> prépare un message prêt à coller dans WhatsApp.</div>
+  </div>
+
+  <form id="form" novalidate autocomplete="off">
+    <div id="sections"></div>
+  </form>
+
+  <div class="foot">
+    <button type="button" class="link-btn" id="resetBtn">Effacer mes réponses et recommencer</button>
+  </div>
+</main>
+
+<!-- Barre d'action fixe -->
+<div class="dock" role="region" aria-label="Progression et copie">
+  <div class="dock-inner">
+    <div class="progress-box">
+      <div class="progress-top">
+        <span class="progress-text" id="progressText"><b>0</b> / 31 réponses</span>
+        <span class="progress-hint" id="progressHint">Enregistrement automatique</span>
+      </div>
+      <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" id="previewBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        Aperçu
+      </button>
+      <button type="button" class="btn btn-primary" id="copyBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+        <span id="copyLabel">Copier</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<dialog class="preview" id="previewDialog" aria-labelledby="pvTitle">
+  <div class="pv-head">
+    <h3 id="pvTitle">Aperçu du message WhatsApp</h3>
+    <button type="button" class="pv-close" id="pvClose" aria-label="Fermer l’aperçu">×</button>
+  </div>
+  <p class="pv-sub">Voici le texte qui sera copié, questions et réponses comprises. Les astérisques et tirets bas deviendront du gras et de l’italique dans WhatsApp. Les questions sans réponse sont signalées.</p>
+  <textarea id="previewText" readonly spellcheck="false" aria-label="Texte du message à copier"></textarea>
+  <div class="pv-foot">
+    <button type="button" class="btn btn-ghost" id="pvCancel">Fermer</button>
+    <button type="button" class="btn btn-primary" id="pvCopy">Copier ce texte</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ============================================================
+     1. LE QUESTIONNAIRE (structure + textes)
+     ============================================================ */
+  var SCHEMA = [
+    {
+      title: "Objectif et disponibilités",
+      badge: "Grille · Accroche",
+      intro: "Pour écrire une accroche ciblée et une ligne « objectif » qui donnent envie de lire la suite.",
+      questions: [
+        { id: "mission", type: "radio", label: "Quel type de mission recherches-tu en priorité ?",
+          options: ["Stage d’observation (quelques jours à 2 semaines)", "Stage en vente ou relation client (1 à 3 mois)", "Alternance", "Job étudiant ou emploi saisonnier", "Je ne sais pas encore"], other: false },
+        { id: "dispo", type: "text", label: "Sur quelle période es-tu disponible ?",
+          placeholder: "Ex. : juillet et août 2027, ou à partir de juin 2027" },
+        { id: "zone", type: "checkbox", label: "Dans quelle zone peux-tu te déplacer ?",
+          options: ["Bordeaux et son agglomération", "Cadaujac et le Sud-Gironde", "Partout en Gironde", "Au-delà de la Gironde"], other: true }
+      ]
+    },
+    {
+      title: "Formation et projets universitaires",
+      badge: "Grille · SAE / PTUT",
+      intro: "La grille demande de valoriser au moins un projet universitaire (SAE ou PTUT). Parle du plus solide, même s’il n’est pas parfait.",
+      questions: [
+        { id: "sae", type: "radio", label: "As-tu déjà réalisé une SAE ou un projet tuteuré ?",
+          help: "Une SAE (situation d’apprentissage et d’évaluation) est un projet concret mené pendant le BUT, seul ou en groupe.",
+          options: ["Oui, un projet marquant", "Oui, plusieurs", "Pas encore", "Je ne sais pas ce qu’est une SAE"], other: false },
+        { id: "sae_titre", type: "text", label: "Intitulé du projet que tu veux mettre en avant",
+          placeholder: "Ex. : étude de marché sur les habitudes sportives des étudiants" },
+        { id: "sae_role", type: "textarea", label: "Quel était le sujet et ton rôle dans le groupe ?",
+          placeholder: "Sujet, nombre de personnes dans l’équipe, ce que tu as fait toi-même…" },
+        { id: "sae_resultat", type: "textarea", label: "Qu’as-tu produit ou réussi concrètement ?",
+          placeholder: "Ex. : questionnaire auprès de 40 personnes, dossier de 15 pages, présentation orale notée 15/20…" },
+        { id: "sae_outils", type: "text", label: "Quels outils ou logiciels as-tu utilisés pour ce projet ?",
+          placeholder: "Ex. : Excel, Canva, Google Forms, Word…" },
+        { id: "autres_projets_uni", type: "textarea", label: "Un autre projet universitaire à ajouter ? (facultatif)",
+          placeholder: "Ex. : journée portes ouvertes, forum des métiers, deuxième SAE… Une ou deux phrases suffisent." }
+      ]
+    },
+    {
+      title: "Expériences professionnelles",
+      badge: "Grille · Expériences",
+      intro: "Uniquement ce que tu as vraiment fait. La durée et les tâches réelles rendent un CV crédible.",
+      questions: [
+        { id: "deca_duree", type: "text", label: "Decathlon (janvier 2022) : combien de temps a duré ton stage, et dans quelle classe étais-tu ?",
+          placeholder: "Ex. : 1 semaine en classe de 3e" },
+        { id: "deca_taches", type: "checkbox", label: "Qu’as-tu réellement fait pendant ce stage ?",
+          options: ["Accueilli et orienté des clients", "Conseillé sur le choix d’une raquette", "Essayé une raquette avec un client", "Mis des produits en rayon", "Réalisé un réassortiment", "Étiqueté des produits", "Observé uniquement"], other: true },
+        { id: "deca_souvenir", type: "textarea", label: "Un moment ou un résultat dont tu te souviens ?",
+          placeholder: "Ex. : un client est reparti avec la raquette que je lui avais conseillée…" },
+        { id: "agri_duree", type: "text", label: "Cléder (août 2025) : combien de temps as-tu travaillé, et pour quel type d’exploitation ?",
+          placeholder: "Ex. : 3 semaines dans une exploitation maraîchère" },
+        { id: "agri_taches", type: "checkbox", label: "Quelles tâches as-tu accomplies ?",
+          options: ["Récolte", "Plantation ou semis", "Conditionnement ou emballage", "Conduite d’engins agricoles", "Entretien du matériel", "Nettoyage"], other: true },
+        { id: "agri_equipe", type: "textarea", label: "Une responsabilité ou un moment fort dans cette équipe ?",
+          placeholder: "Ex. : formé un nouveau saisonnier, tenu un rythme soutenu sous la pluie…" },
+        { id: "autres_experiences", type: "textarea", label: "D’autres expériences à ajouter ? (bénévolat, job, association…)",
+          placeholder: "Nom de l’organisation, dates, ce que tu as fait. Sinon, laisse vide." }
+      ]
+    },
+    {
+      title: "Projets personnels et sport",
+      badge: "Grille · Centres d’intérêt",
+      intro: "Les centres d’intérêt doivent être précis et montrer une compétence comportementale, pas seulement une liste de mots.",
+      questions: [
+        { id: "tennis_cadre", type: "text", label: "Tennis : combien d’années en compétition, et dans quel cadre ?",
+          placeholder: "Ex. : 3 ans de compétition en club, de 2021 à 2024" },
+        { id: "tennis_resultats", type: "text", label: "As-tu des résultats notables ? (classement, tournoi, championnat…)",
+          placeholder: "Ex. : classé 30/1, demi-finale de championnat… ou « pas de résultat particulier »" },
+        { id: "tennis_apports", type: "checkbox", label: "Qu’est-ce que la compétition t’a apporté ?",
+          options: ["Gestion de la pression", "Maîtrise des émotions", "Persévérance et goût de l’effort", "Discipline et régularité", "Esprit de compétition", "Capacité à rebondir après une défaite", "Esprit d’équipe"] },
+        { id: "badminton", type: "radio", label: "Badminton : quel est ton niveau de pratique ?",
+          options: ["Pratique de loisir occasionnelle", "Pratique régulière", "En club ou en compétition", "J’ai arrêté"], other: false },
+        { id: "musculation", type: "radio", label: "Musculation : à quelle fréquence t’entraînes-tu ?",
+          options: ["1 à 2 fois par semaine", "3 fois par semaine ou plus", "De façon irrégulière", "Je débute"], other: false },
+        { id: "autres_passions", type: "textarea", label: "Un autre projet personnel ou une passion à mettre en avant ?",
+          placeholder: "Ex. : cuisine, jeux vidéo en équipe, voyage, bénévolat… Une ou deux phrases suffisent." }
+      ]
+    },
+    {
+      title: "Compétences",
+      badge: "Grille · Domaines de compétence",
+      intro: "La grille sépare compétences commerciales, savoir-être, informatique et langues. Sois honnête sur les niveaux : on les reformulera.",
+      questions: [
+        { id: "anglais", type: "radio", label: "Anglais : quel est ton niveau, même approximatif ?",
+          help: "CECRL : A2 = phrases simples, B1 = se débrouiller, B2 = à l’aise dans la plupart des situations.",
+          options: ["A2 · je comprends des phrases simples", "B1 · je me débrouille à l’oral et à l’écrit", "B2 · je suis à l’aise dans la plupart des situations", "C1 ou plus", "Je ne sais pas"] },
+        { id: "espagnol", type: "radio", label: "Espagnol : quel est ton niveau, même approximatif ?",
+          options: ["A1 · quelques mots et phrases", "A2 · je comprends des phrases simples", "B1 · je me débrouille à l’oral et à l’écrit", "B2 ou plus", "Je ne sais pas"] },
+        { id: "outils", type: "checkbox", label: "Quels outils informatiques utilises-tu sans difficulté ?",
+          options: ["Word", "Excel", "PowerPoint", "Google Docs / Sheets", "Canva", "Outlook"], other: true },
+        { id: "excel", type: "radio", label: "Ton niveau sur Excel ?",
+          options: ["Notions : saisir et mettre en forme", "Intermédiaire : formules simples, tableaux, graphiques", "Avancé : tableaux croisés dynamiques, formules complexes", "Je ne l’utilise pas"] },
+        { id: "qualites", type: "textarea", label: "Cite deux qualités qu’on te reconnaît, avec un exemple concret pour chacune.",
+          placeholder: "Ex. : ponctuel — toujours à l’heure à l’entraînement ; patient — j’explique calmement quand on ne comprend pas." },
+        { id: "points_forts", type: "checkbox", label: "Tes points forts pour la vente et la relation client",
+          options: ["Écoute active", "Aisance à l’oral", "Argumentation", "Conseil et présentation d’un produit", "Fidélisation et suivi", "Travail en équipe", "Organisation", "Gestion d’un imprévu"] }
+      ]
+    },
+    {
+      title: "Infos pratiques",
+      badge: "Grille · État civil",
+      intro: "Des détails qui comptent aux yeux d’un recruteur et qui manquent peut-être encore au CV.",
+      questions: [
+        { id: "permis", type: "radio", label: "Permis B : où en es-tu ?",
+          options: ["En cours d’acquisition", "Obtenu", "Pas encore commencé"] },
+        { id: "photo", type: "radio", label: "As-tu une photo professionnelle récente à joindre ?",
+          options: ["Oui, prête à l’emploi", "Oui, mais à refaire", "Non"] },
+        { id: "divers", type: "textarea", label: "Autre chose à ajouter, ou point à éclaircir ?",
+          placeholder: "Facultatif : une information que tu veux voir figurer, ou un doute à lever." }
+      ]
+    }
+  ];
+
+  // Numérotation automatique (1.1, 1.2, …) et liste à plat
+  var ALL = [];
+  SCHEMA.forEach(function (s, si) {
+    s.n = si + 1;
+    s.questions.forEach(function (q, qi) { q.num = s.n + "." + (qi + 1); ALL.push(q); });
+  });
+  var TOTAL = ALL.length;
+
+  /* ============================================================
+     2. OUTILS
+     ============================================================ */
+  function esc(v) {
+    return String(v == null ? "" : v)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var STORAGE_KEY = "cv-antoine-questionnaire-v1";
+
+  function storageGet() {
+    try { var raw = window.localStorage.getItem(STORAGE_KEY); return raw ? JSON.parse(raw) : {}; }
+    catch (e) { return {}; }
+  }
+  function storageSet(obj) {
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); return true; } catch (e) { return false; }
+  }
+  function storageClear() { try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {} }
+
+  /* ============================================================
+     3. RENDU DU FORMULAIRE
+     ============================================================ */
+  function questionHTML(q) {
+    var label = '<span class="qnum">' + esc(q.num) + "</span>" + esc(q.label);
+    var help = q.help ? '<p class="q-help">' + esc(q.help) + "</p>" : "";
+    var h = "";
+
+    if (q.type === "radio" || q.type === "checkbox") {
+      h += '<fieldset class="q" data-q="' + q.id + '">';
+      h += '<legend class="q-label">' + label + "</legend>" + help;
+      h += '<div class="opts">';
+      q.options.forEach(function (opt, i) {
+        h += '<label class="opt"><input type="' + q.type + '" name="q-' + q.id + '" value="' + i + '" data-q="' + q.id + '"><span>' + esc(opt) + "</span></label>";
+      });
+      if (q.other) {
+        h += '<label class="opt"><input type="' + q.type + '" name="q-' + q.id + '" value="__other__" data-q="' + q.id + '" data-other="1"><span>Autre</span></label>';
+        h += '<input class="field other-input" type="text" id="other-' + q.id + '" data-other-text="' + q.id + '" placeholder="Précise en quelques mots…" aria-label="Précision pour la question ' + esc(q.num) + '">';
+      }
+      h += "</div></fieldset>";
+      return h;
+    }
+
+    var id = "f-" + q.id;
+    h += '<div class="q" data-q="' + q.id + '">';
+    h += '<label class="q-label" for="' + id + '">' + label + "</label>" + help;
+    if (q.type === "textarea") {
+      h += '<textarea class="field" id="' + id + '" data-text="' + q.id + '" rows="3" placeholder="' + esc(q.placeholder || "") + '"></textarea>';
+    } else {
+      h += '<input class="field" type="text" id="' + id + '" data-text="' + q.id + '" placeholder="' + esc(q.placeholder || "") + '">';
+    }
+    h += "</div>";
+    return h;
+  }
+
+  function render() {
+    var html = "";
+    SCHEMA.forEach(function (s) {
+      html += '<section class="card" aria-labelledby="sec-' + s.n + '">';
+      html += '<div class="card-head">';
+      html += '<span class="sec-num" aria-hidden="true">0' + s.n + "</span>";
+      html += '<div class="card-titles"><h2 id="sec-' + s.n + '">' + esc(s.title) + "</h2>";
+      html += '<p class="sec-intro">' + esc(s.intro) + "</p></div>";
+      html += '<span class="tag">' + esc(s.badge) + "</span>";
+      html += "</div>";
+      s.questions.forEach(function (q) { html += questionHTML(q); });
+      html += "</section>";
+    });
+    $("#sections").innerHTML = html;
+    $("#chipTotal").textContent = TOTAL + " questions";
+  }
+
+  /* ============================================================
+     4. LECTURE / ÉCRITURE DES RÉPONSES
+     ============================================================ */
+  function otherChecked(q) {
+    return !!document.querySelector('input[name="q-' + q.id + '"][value="__other__"]:checked');
+  }
+  function otherText(q) {
+    var el = document.querySelector('[data-other-text="' + q.id + '"]');
+    return el ? el.value.trim() : "";
+  }
+  function syncOther(q) {
+    if (!q.other) return;
+    var el = document.querySelector('[data-other-text="' + q.id + '"]');
+    if (el) el.classList.toggle("show", otherChecked(q));
+  }
+
+  // Retourne la représentation brute d'une question, ou null si non répondue
+  function readQuestion(q) {
+    if (q.type === "radio") {
+      var sel = document.querySelector('input[name="q-' + q.id + '"]:checked');
+      if (!sel) return null;
+      if (sel.value === "__other__") {
+        var txt = otherText(q);
+        return txt ? { v: "__other__", other: txt } : null;
+      }
+      return { v: sel.value };
+    }
+    if (q.type === "checkbox") {
+      var checked = $$('input[name="q-' + q.id + '"]:checked').map(function (x) { return x.value; });
+      if (!checked.length) return null;
+      var res = { v: checked };
+      if (checked.indexOf("__other__") !== -1) {
+        var t = otherText(q);
+        if (t) res.other = t;
+      }
+      return res;
+    }
+    var field = document.querySelector('[data-text="' + q.id + '"]');
+    var val = field ? field.value.trim() : "";
+    return val ? { v: field.value } : null;
+  }
+
+  // Retourne la réponse formatée en texte lisible, ou null
+  function answerText(q) {
+    var a = readQuestion(q);
+    if (!a) return null;
+    if (q.type === "radio") {
+      if (a.v === "__other__") return "Autre : " + a.other;
+      return q.options[Number(a.v)];
+    }
+    if (q.type === "checkbox") {
+      var parts = [];
+      a.v.forEach(function (val) {
+        if (val === "__other__") { if (a.other) parts.push("Autre : " + a.other); }
+        else parts.push(q.options[Number(val)]);
+      });
+      return parts.join(" · ");
+    }
+    var parts = String(a.v).trim().split(/\n+/).map(function (t) { return t.trim(); }).filter(Boolean);
+    return parts.reduce(function (acc, part) {
+      if (!acc) return part;
+      return acc + (/[.!?;:]$/.test(acc) ? " " : " ; ") + part;
+    }, "").replace(/[ \t]{2,}/g, " ");
+  }
+
+  function saveState() {
+    var data = {};
+    ALL.forEach(function (q) { var a = readQuestion(q); if (a) data[q.id] = a; });
+    storageSet(data);
+  }
+
+  function restoreState(data) {
+    if (!data) return;
+    ALL.forEach(function (q) {
+      var a = data[q.id];
+      if (!a) return;
+      if (q.type === "radio" || q.type === "checkbox") {
+        var vals = q.type === "radio" ? [a.v] : (Array.isArray(a.v) ? a.v : []);
+        vals.forEach(function (val) {
+          if (val === "__other__" && !q.other) return;
+          var input = document.querySelector('input[name="q-' + q.id + '"][value="' + val + '"]');
+          if (input) input.checked = true;
+        });
+        if (a.other && q.other) {
+          var el = document.querySelector('[data-other-text="' + q.id + '"]');
+          if (el) el.value = a.other;
+        }
+        syncOther(q);
+      } else {
+        var field = document.querySelector('[data-text="' + q.id + '"]');
+        if (field) field.value = a.v || "";
+      }
+    });
+  }
+
+  /* ============================================================
+     5. PROGRESSION
+     ============================================================ */
+  function updateProgress() {
+    var answered = ALL.filter(function (q) { return !!readQuestion(q); }).length;
+    var pct = Math.round((answered / TOTAL) * 100);
+    $("#progressText").innerHTML = "<b>" + answered + "</b> / " + TOTAL + " réponses";
+    $("#fill").style.width = pct + "%";
+    var hint = $("#progressHint");
+    if (answered === 0) hint.textContent = "Enregistrement automatique";
+    else if (answered === TOTAL) hint.textContent = "Tout est rempli, il ne reste qu’à copier";
+    else hint.textContent = "Enregistré · il reste " + (TOTAL - answered) + " question" + ((TOTAL - answered) > 1 ? "s" : "");
+  }
+
+  /* ============================================================
+     6. MESSAGE POUR WHATSAPP
+     ============================================================ */
+  function buildMessage() {
+    var lines = [];
+    var answered = 0;
+    lines.push("*QUESTIONNAIRE CV — ANTOINE FEIL*");
+    lines.push("_Réponses pour compléter le CV_");
+    lines.push("");
+    SCHEMA.forEach(function (s) {
+      lines.push("*" + s.n + ". " + s.title.toUpperCase() + "*");
+      lines.push("");
+      s.questions.forEach(function (q) {
+        var ans = answerText(q);
+        if (ans) answered++;
+        lines.push("*" + q.num + ". " + q.label + "*");
+        lines.push("→ " + (ans || "(non répondu)"));
+        lines.push("");
+      });
+    });
+    lines.push("_" + answered + " réponse" + (answered === 1 ? "" : "s") + " sur " + TOTAL + " questions renseignées._");
+    return lines.join("\n").replace(/\n+$/, "");
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.left = "-1000px"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { resolve(true); }, function () { resolve(fallbackCopy(text)); });
+      } else {
+        resolve(fallbackCopy(text));
+      }
+    });
+  }
+
+  /* ============================================================
+     7. INTERACTIONS
+     ============================================================ */
+  var toastTimer = null;
+  function toast(msg, warn) {
+    var el = $("#toast");
+    el.textContent = msg;
+    el.classList.toggle("warn", !!warn);
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 3200);
+  }
+
+  function resetCopyButton() {
+    var btn = $("#copyBtn");
+    btn.classList.remove("done");
+    $("#copyLabel").textContent = "Copier";
+  }
+
+  function flashCopied(ok) {
+    if (!ok) return;
+    var btn = $("#copyBtn");
+    btn.classList.add("done");
+    $("#copyLabel").textContent = "Copié ✓";
+    setTimeout(resetCopyButton, 2400);
+  }
+
+  function autoGrow(ta) {
+    ta.style.height = "auto";
+    ta.style.height = Math.max(86, ta.scrollHeight + 2) + "px";
+  }
+
+  function bind() {
+    var form = $("#form");
+
+    // Saisie libre
+    form.addEventListener("input", function (e) {
+      var t = e.target;
+      if (t.matches("[data-text]")) {
+        if (t.tagName === "TEXTAREA") autoGrow(t);
+        saveState(); updateProgress();
+        if ($("#copyBtn").classList.contains("done")) resetCopyButton();
+      } else if (t.matches("[data-other-text]")) {
+        saveState(); updateProgress();
+        if ($("#copyBtn").classList.contains("done")) resetCopyButton();
+      }
+    });
+
+    // QCM
+    form.addEventListener("change", function (e) {
+      var t = e.target;
+      if (t.matches('input[type="radio"][data-q], input[type="checkbox"][data-q]')) {
+        ALL.forEach(syncOther);
+        saveState(); updateProgress();
+        if ($("#copyBtn").classList.contains("done")) resetCopyButton();
+      }
+    });
+
+    // Copier
+    $("#copyBtn").addEventListener("click", function () {
+      var text = buildMessage();
+      copyText(text).then(function (ok) {
+        if (ok) {
+          flashCopied(true);
+          toast("Texte copié ✓ Colle-le dans WhatsApp.");
+        } else {
+          openPreview(true);
+          toast("Copie automatique impossible ici : sélectionne le texte puis Ctrl+C (ou appui long > Copier).", true);
+        }
+      });
+    });
+
+    // Aperçu
+    var dialog = $("#previewDialog");
+    var pvText = $("#previewText");
+    function openPreview(selectAll) {
+      pvText.value = buildMessage();
+      if (typeof dialog.showModal === "function") dialog.showModal();
+      else { dialog.setAttribute("open", ""); }
+      if (selectAll) { pvText.focus(); pvText.select(); }
+    }
+    $("#previewBtn").addEventListener("click", function () { openPreview(false); });
+    $("#pvClose").addEventListener("click", function () { dialog.close(); });
+    $("#pvCancel").addEventListener("click", function () { dialog.close(); });
+    dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+
+    $("#pvCopy").addEventListener("click", function () {
+      copyText(pvText.value).then(function (ok) {
+        if (ok) { dialog.close(); flashCopied(true); toast("Texte copié ✓ Colle-le dans WhatsApp."); }
+        else {
+          pvText.focus(); pvText.select();
+          toast("Sélectionne le texte puis copie-le manuellement (Ctrl+C ou appui long).", true);
+        }
+      });
+    });
+
+    // Effacer
+    $("#resetBtn").addEventListener("click", function () {
+      var answered = ALL.filter(function (q) { return !!readQuestion(q); }).length;
+      if (answered === 0) { toast("Aucune réponse à effacer pour le moment."); return; }
+      if (!window.confirm("Effacer tes " + answered + " réponse(s) et repartir de zéro ?")) return;
+      storageClear();
+      form.reset();
+      $$(".other-input").forEach(function (el) { el.value = ""; el.classList.remove("show"); });
+      $$("textarea.field").forEach(function (ta) { ta.style.height = ""; });
+      resetCopyButton();
+      updateProgress();
+      toast("Réponses effacées. Tu peux recommencer.");
+    });
+  }
+
+  /* ============================================================
+     8. DÉMARRAGE
+     ============================================================ */
+  render();
+  bind();
+  restoreState(storageGet());
+  $$("textarea.field").forEach(function (ta) { if (ta.value) autoGrow(ta); });
+  updateProgress();
+})();
+</script>
+</body>
+</html>
