@@ -254,18 +254,18 @@
 <header class="hero">
   <div class="hero-inner">
     <span class="eyebrow">Compléments CV · Antoine FEIL</span>
-    <h1>Encore trois précisions, <em>et ton CV est complet</em>.</h1>
+    <h1>Tes premières réponses sont dans le CV. <em>Aidons-le à aller plus loin.</em></h1>
     <p class="lead">
-      Tes 30 premières réponses sont déjà intégrées au CV. Il reste trois points à détailler pour que chaque ligne soit exacte et convaincante : le projet « Gérer une entreprise », le rugby et le nombre d’années de tennis. Réponds avec tes mots, même en une phrase.
+      Pour le rendre plus complet et plus convaincant, il reste quelques précisions à apporter : le projet « Gérer une entreprise », le rugby et le tennis, mais aussi ton projet professionnel, des exemples concrets de tes points forts, tes outils et tes activités. Réponds avec tes mots, même en une phrase, et seulement à ce qui te parle.
     </p>
     <div class="chips">
       <span class="chip">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        2 minutes environ
+        5 minutes environ
       </span>
       <span class="chip">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>
-        <span id="chipTotal">9 questions</span>
+        <span id="chipTotal">25 questions</span>
       </span>
       <span class="chip">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
@@ -278,7 +278,7 @@
 <main>
   <div class="note" role="note">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3L12 3z"/><path d="M12 10v4"/><path d="M12 17.2v.2"/></svg>
-    <div><b>Seule cette nouvelle série de questions est à remplir.</b> Aucune réponse n’est obligatoire et rien n’est envoyé sur Internet : tout reste dans ton navigateur. À la fin, le bouton <b>Copier</b> prépare un message prêt à coller dans WhatsApp, avec tes nouvelles réponses uniquement.</div>
+    <div><b>Chaque réponse est facultative : tu peux remplir seulement ce qui te parle.</b> Rien n’est envoyé sur Internet, tout reste dans ton navigateur. À la fin, le bouton <b>Copier</b> prépare un message prêt à coller dans WhatsApp, avec tes nouvelles réponses uniquement.</div>
   </div>
 
   <form id="form" novalidate autocomplete="off">
@@ -296,7 +296,7 @@
   <div class="dock-inner">
     <div class="progress-box">
       <div class="progress-top">
-        <span class="progress-text" id="progressText"><b>0</b> / 9 réponses</span>
+        <span class="progress-text" id="progressText"><b>0</b> / 25 réponses</span>
         <span class="progress-hint" id="progressHint">Enregistrement automatique</span>
       </div>
       <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
@@ -350,7 +350,9 @@
           options: ["Gestion du budget ou des finances", "Étude de marché ou recherche d’informations", "Vente, prospection ou négociation", "Communication et supports (affiches, présentation…)", "Organisation et planification", "Pilotage du groupe"], other: true },
         { id: "entreprise_details", type: "textarea", label: "Raconte en quelques phrases ce que vous avez fait, et ce que tu as produit ou obtenu.",
           help: "Un dossier, une présentation orale, une entreprise fictive créée, une note ou un chiffre marquant : tout détail concret compte.",
-          placeholder: "Ex. : nous avons créé une entreprise fictive de vente de vélos, réalisé une étude de marché et présenté un dossier avec un budget prévisionnel." }
+          placeholder: "Ex. : nous avons créé une entreprise fictive de vente de vélos, réalisé une étude de marché et présenté un dossier avec un budget prévisionnel." },
+        { id: "entreprise_periode", type: "text", label: "Sur quel semestre ou quelle période, et combien de temps a duré ce projet ? (facultatif)",
+          placeholder: "Ex. : semestre 1, de septembre à décembre, 6 séances de 2 h" }
       ]
     },
     {
@@ -378,12 +380,87 @@
       ]
     },
     {
+      title: "La SAE stylos, en détail",
+      badge: "Projet universitaire",
+      intro: "La vente de stylos est déjà sur ton CV. Deux précisions permettront de la raconter de façon plus concrète, avec des faits et des chiffres.",
+      questions: [
+        { id: "sae_periode", type: "text", label: "Sur quelle période as-tu vendu les stylos, et pendant combien de temps ?",
+          placeholder: "Ex. : semestre 1, novembre-décembre, 3 semaines" },
+        { id: "sae_methode", type: "checkbox", label: "Comment as-tu vendu les stylos, et à qui ?",
+          help: "Coche tout ce que tu as réellement fait.",
+          options: ["Sur un stand à l’IUT", "En allant voir les étudiants en salle ou à la sortie", "Bouche-à-oreille (amis, famille, proches)", "En ligne (réseaux sociaux, messagerie)", "Auprès d’entreprises ou de commerces"], other: true }
+      ]
+    },
+    {
+      title: "Ton projet professionnel",
+      badge: "Objectif",
+      intro: "Un CV convaincant montre où tu veux aller. Ces réponses serviront à préciser ton objectif et à cibler les entreprises à contacter.",
+      questions: [
+        { id: "objectif_secteur", type: "radio", label: "Dans quel type d’entreprise ou de secteur aimerais-tu faire ton stage en priorité ?",
+          options: ["Grande enseigne ou grande surface", "Magasin spécialisé", "PME ou entreprise locale", "Banque, assurance ou mutuelle", "Télécoms ou services", "Association ou secteur public", "Peu importe, tant que c’est de la vente ou de la relation client"], other: true },
+        { id: "objectif_metier", type: "text", label: "Et plus tard, dans quel métier ou domaine aimerais-tu évoluer ?",
+          help: "Même une piste encore hésitante nous aide à orienter ton CV.",
+          placeholder: "Ex. : technico-commercial, conseiller de vente, chargé de clientèle, marketing…" }
+      ]
+    },
+    {
+      title: "Tes points forts en action",
+      badge: "Savoir-être",
+      intro: "Tes qualités sont déjà citées sur le CV. Un exemple concret pour chacune les rendra crédibles auprès d’un recruteur.",
+      questions: [
+        { id: "preuve_equipe", type: "textarea", label: "Un exemple concret où tu as travaillé en équipe : dans quel cadre, ton rôle et ce que vous avez réussi ensemble.",
+          help: "Deux ou trois phrases suffisent : la situation, ce que tu as fait, le résultat.",
+          placeholder: "Ex. : pendant la SAE, un match de rugby, le chantier à Cléder, un projet en classe…" },
+        { id: "preuve_imprevu", type: "textarea", label: "Un exemple où tu as dû gérer un imprévu ou une situation difficile : qu’as-tu fait ?",
+          help: "Même une petite situation compte si tu l’as bien gérée.",
+          placeholder: "Ex. : un client mécontent, du matériel qui manque, un contretemps pendant un projet…" }
+      ]
+    },
+    {
+      title: "Outils, langues et brevets",
+      badge: "Compétences",
+      intro: "Pour compléter tes compétences : d’autres outils, ce que tu sais faire en langue, et les brevets ou formations utiles à signaler.",
+      questions: [
+        { id: "outils_autres", type: "checkbox", label: "Quels autres outils utilises-tu assez bien pour les citer sur ton CV ?",
+          help: "Pense aux outils que tu as utilisés à l’IUT, en projet, en stage ou pour toi.",
+          options: ["Canva", "PowerPoint", "Google Slides", "Google Forms", "Réseaux sociaux (Instagram, TikTok, LinkedIn…)", "Montage vidéo (CapCut…)", "Outils d’IA (ChatGPT…)", "Logiciel de gestion, tableur ou CRM"], other: true },
+        { id: "anglais_acquis", type: "checkbox", label: "En anglais, qu’arrives-tu à faire le plus facilement ?",
+          help: "Coche tout ce qui est vrai pour toi : ton niveau B1 deviendra plus concret sur le CV.",
+          options: ["Lire et écrire des messages simples", "Tenir une conversation courante", "Accueillir ou conseiller un client anglophone", "Présenter un projet à l’oral", "Comprendre une vidéo ou une réunion", "Téléphoner dans un cadre professionnel"], other: true },
+        { id: "espagnol_acquis", type: "checkbox", label: "En espagnol, qu’arrives-tu à faire ?",
+          help: "Coche tout ce qui est vrai pour toi, même les bases.",
+          options: ["Comprendre des phrases simples", "Me présenter et parler de moi", "Lire et écrire un message simple", "Tenir une conversation courante", "Accueillir ou conseiller un client hispanophone"], other: true },
+        { id: "certif_langues", type: "text", label: "As-tu une certification ou un diplôme en langue (TOEIC, Cambridge, DELE, section européenne…) ? (facultatif)",
+          placeholder: "Ex. : TOEIC 750 en 2025, ou aucun pour l’instant" },
+        { id: "brevets", type: "checkbox", label: "As-tu déjà obtenu l’un de ces brevets ou formations ?",
+          help: "Coche tout ce qui s’applique, même si c’est ancien.",
+          options: ["PSC1 ou SST (secourisme)", "BAFA ou BAFD (animation)", "Permis B déjà obtenu", "Permis B en cours d’acquisition", "Permis deux-roues / AM", "Aucun de ceux-là pour l’instant"], other: true }
+      ]
+    },
+    {
+      title: "Badminton, musculation et autres activités",
+      badge: "Centres d’intérêt",
+      intro: "Sur le CV, le badminton et la musculation sont cités rapidement. Quelques précisions montreront un engagement réel et ce que ces activités t’apportent.",
+      questions: [
+        { id: "badminton_cadre", type: "radio", label: "Le badminton, tu le pratiques dans quel cadre ?",
+          options: ["En club, en compétition", "En club, en loisir", "À l’université (sport universitaire ou cours)", "Entre amis ou en loisir libre"], other: true },
+        { id: "badminton_frequence", type: "text", label: "Depuis combien de temps, et à quelle fréquence joues-tu ?",
+          placeholder: "Ex. : depuis 3 ans, environ une fois par semaine" },
+        { id: "musculation_anciennete", type: "radio", label: "Depuis combien de temps pratiques-tu la musculation ?",
+          help: "Ton CV indique déjà 3 séances par semaine ou plus ; savoir depuis quand donne plus de poids à cette discipline.",
+          options: ["Moins de 6 mois", "6 mois à 1 an", "1 à 2 ans", "Plus de 2 ans"] },
+        { id: "autres_activites", type: "checkbox", label: "Pratiques-tu d’autres activités, ou as-tu des responsabilités à faire figurer au CV ?",
+          help: "Coche tout ce qui compte pour toi, même si ce n’est pas mentionné dans le CV pour l’instant.",
+          options: ["Bénévolat associatif", "Délégué de classe ou d’études", "Membre du BDE ou d’une association étudiante", "Arbitrage ou encadrement sportif", "Musique, dessin ou autre création", "Voyages ou séjours à l’étranger", "Lecture, cinéma, jeux vidéo", "Aucune autre activité en particulier"], other: true }
+      ]
+    },
+    {
       title: "Autre chose ?",
       badge: "Facultatif",
-      intro: "Une dernière ligne pour tout ce qui n’était pas dans le questionnaire : une précision sur la SAE, une autre expérience, un sport oublié…",
+      intro: "Une dernière ligne pour tout ce qui n’était pas dans le questionnaire : une autre expérience, une compétence, un sport oublié, une correction…",
       questions: [
         { id: "divers_complements", type: "textarea", label: "Un détail à ajouter ou à corriger ? (facultatif)",
-          placeholder: "Ex. : la SAE s’est déroulée au semestre 2, j’ai vendu les stylos devant l’IUT…" }
+          placeholder: "Ex. : j’ai aussi fait du bénévolat dans une association, ou je préfère que tu reformules telle ligne…" }
       ]
     }
   ];
@@ -585,7 +662,7 @@
     var lines = [];
     var answered = 0;
     lines.push("*COMPLÉMENTS CV — ANTOINE FEIL*");
-    lines.push("_Réponses aux points à détailler_");
+    lines.push("_Pour un CV plus complet et plus convaincant_");
     lines.push("");
     SCHEMA.forEach(function (s) {
       lines.push("*" + s.n + ". " + s.title.toUpperCase() + "*");
