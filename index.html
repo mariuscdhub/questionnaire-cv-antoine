@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Questionnaire CV · Antoine FEIL</title>
+<title>Compléments CV · Antoine FEIL</title>
 <style>
   :root {
     --navy: #16324f;
@@ -58,7 +58,7 @@
     color: #ffffff;
   }
   h1 em { font-style: normal; color: #e2c98d; }
-  .hero p.lead { margin: 0; max-width: 620px; color: #d5dfea; font-size: 16px; line-height: 1.55; }
+  .hero p.lead { margin: 0; max-width: 640px; color: #d5dfea; font-size: 16px; line-height: 1.55; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
   .chip {
     display: inline-flex; align-items: center; gap: 6px;
@@ -91,8 +91,6 @@
   .card:nth-of-type(2) { animation-delay: 0.04s; }
   .card:nth-of-type(3) { animation-delay: 0.08s; }
   .card:nth-of-type(4) { animation-delay: 0.12s; }
-  .card:nth-of-type(5) { animation-delay: 0.16s; }
-  .card:nth-of-type(6) { animation-delay: 0.2s; }
   @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .card { animation: none; } html { scroll-behavior: auto; } }
 
@@ -169,11 +167,13 @@
   .q:last-child { padding-bottom: 12px; }
 
   /* ---------- PIED DE PAGE ---------- */
-  .foot { display: flex; justify-content: center; margin-top: 26px; }
+  .foot { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 26px; }
   .link-btn {
     background: none; border: 0; color: #6b7a89; font-size: 13px; padding: 8px 12px; border-radius: 8px;
+    text-decoration: none;
   }
   .link-btn:hover { color: #8a2f2f; background: rgba(138, 47, 47, 0.06); }
+  .foot a.link-btn:hover { color: var(--navy); }
 
   /* ---------- BARRE FIXE ---------- */
   .dock {
@@ -253,20 +253,19 @@
 
 <header class="hero">
   <div class="hero-inner">
-    <span class="eyebrow">Questionnaire CV · Antoine FEIL</span>
-    <h1>Complétons le CV <em>d’Antoine</em>.</h1>
+    <span class="eyebrow">Compléments CV · Antoine FEIL</span>
+    <h1>Encore trois précisions, <em>et ton CV est complet</em>.</h1>
     <p class="lead">
-      Réponds avec tes mots, sans en faire trop : chaque détail vérifié nous permet de muscler
-      la section projets, les compétences et les centres d’intérêt. Tu peux t’arrêter et revenir plus tard.
+      Tes 30 premières réponses sont déjà intégrées au CV. Il reste trois points à détailler pour que chaque ligne soit exacte et convaincante : le projet « Gérer une entreprise », le rugby et le nombre d’années de tennis. Réponds avec tes mots, même en une phrase.
     </p>
     <div class="chips">
       <span class="chip">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        5 minutes environ
+        2 minutes environ
       </span>
       <span class="chip">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>
-        <span id="chipTotal">31 questions</span>
+        <span id="chipTotal">9 questions</span>
       </span>
       <span class="chip">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
@@ -279,7 +278,7 @@
 <main>
   <div class="note" role="note">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3L12 3z"/><path d="M12 10v4"/><path d="M12 17.2v.2"/></svg>
-    <div><b>Questionnaire basé sur la grille d’évaluation de l’IUT.</b> Aucune réponse n’est obligatoire et rien n’est envoyé sur Internet : tout reste dans ton navigateur. À la fin, le bouton <b>Copier</b> prépare un message prêt à coller dans WhatsApp.</div>
+    <div><b>Seule cette nouvelle série de questions est à remplir.</b> Aucune réponse n’est obligatoire et rien n’est envoyé sur Internet : tout reste dans ton navigateur. À la fin, le bouton <b>Copier</b> prépare un message prêt à coller dans WhatsApp, avec tes nouvelles réponses uniquement.</div>
   </div>
 
   <form id="form" novalidate autocomplete="off">
@@ -287,7 +286,8 @@
   </form>
 
   <div class="foot">
-    <button type="button" class="link-btn" id="resetBtn">Effacer mes réponses et recommencer</button>
+    <button type="button" class="link-btn" id="resetBtn">Effacer mes réponses</button>
+    <a class="link-btn" href="questionnaire-complet.html">Revoir le questionnaire complet d’origine (31 questions)</a>
   </div>
 </main>
 
@@ -296,7 +296,7 @@
   <div class="dock-inner">
     <div class="progress-box">
       <div class="progress-top">
-        <span class="progress-text" id="progressText"><b>0</b> / 31 réponses</span>
+        <span class="progress-text" id="progressText"><b>0</b> / 9 réponses</span>
         <span class="progress-hint" id="progressHint">Enregistrement automatique</span>
       </div>
       <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
@@ -319,7 +319,7 @@
     <h3 id="pvTitle">Aperçu du message WhatsApp</h3>
     <button type="button" class="pv-close" id="pvClose" aria-label="Fermer l’aperçu">×</button>
   </div>
-  <p class="pv-sub">Voici le texte qui sera copié, questions et réponses comprises. Les astérisques et tirets bas deviendront du gras et de l’italique dans WhatsApp. Les questions sans réponse sont signalées.</p>
+  <p class="pv-sub">Voici le texte qui sera copié : seulement ces nouvelles questions et réponses. Les astérisques et tirets bas deviendront du gras et de l’italique dans WhatsApp. Les questions sans réponse sont signalées.</p>
   <textarea id="previewText" readonly spellcheck="false" aria-label="Texte du message à copier"></textarea>
   <div class="pv-foot">
     <button type="button" class="btn btn-ghost" id="pvCancel">Fermer</button>
@@ -334,113 +334,56 @@
   "use strict";
 
   /* ============================================================
-     1. LE QUESTIONNAIRE (structure + textes)
+     1. LES QUESTIONS (structure + textes)
      ============================================================ */
   var SCHEMA = [
     {
-      title: "Objectif et disponibilités",
-      badge: "Grille · Accroche",
-      intro: "Pour écrire une accroche ciblée et une ligne « objectif » qui donnent envie de lire la suite.",
+      title: "Projet « Gérer une entreprise »",
+      badge: "Projet universitaire",
+      intro: "Sur le CV, ce projet n’apparaît pour l’instant que sous son titre. Quelques détails suffisent pour lui donner la même force qu’à la SAE.",
       questions: [
-        { id: "mission", type: "radio", label: "Quel type de mission recherches-tu en priorité ?",
-          options: ["Stage d’observation (quelques jours à 2 semaines)", "Stage en vente ou relation client (1 à 3 mois)", "Alternance", "Job étudiant ou emploi saisonnier", "Je ne sais pas encore"], other: false },
-        { id: "dispo", type: "text", label: "Sur quelle période es-tu disponible ?",
-          placeholder: "Ex. : juillet et août 2027, ou à partir de juin 2027" },
-        { id: "zone", type: "checkbox", label: "Dans quelle zone peux-tu te déplacer ?",
-          options: ["Bordeaux et son agglomération", "Cadaujac et le Sud-Gironde", "Partout en Gironde", "Au-delà de la Gironde"], other: true }
+        { id: "entreprise_nature", type: "radio", label: "Dans quel cadre as-tu fait ce projet « Gérer une entreprise » ?",
+          help: "Choisis ce qui s’en approche le plus ; tu pourras préciser dans « Autre ».",
+          options: ["Création d’une entreprise fictive", "Simulation ou jeu de gestion", "Étude ou dossier sur une entreprise réelle", "Gestion d’une association ou d’un projet réel"], other: true },
+        { id: "entreprise_role", type: "checkbox", label: "Quel était ton rôle dans l’équipe ?",
+          help: "Coche tout ce qui correspond à ce que tu as vraiment fait.",
+          options: ["Gestion du budget ou des finances", "Étude de marché ou recherche d’informations", "Vente, prospection ou négociation", "Communication et supports (affiches, présentation…)", "Organisation et planification", "Pilotage du groupe"], other: true },
+        { id: "entreprise_details", type: "textarea", label: "Raconte en quelques phrases ce que vous avez fait, et ce que tu as produit ou obtenu.",
+          help: "Un dossier, une présentation orale, une entreprise fictive créée, une note ou un chiffre marquant : tout détail concret compte.",
+          placeholder: "Ex. : nous avons créé une entreprise fictive de vente de vélos, réalisé une étude de marché et présenté un dossier avec un budget prévisionnel." }
       ]
     },
     {
-      title: "Formation et projets universitaires",
-      badge: "Grille · SAE / PTUT",
-      intro: "La grille demande de valoriser au moins un projet universitaire (SAE ou PTUT). Parle du plus solide, même s’il n’est pas parfait.",
+      title: "Rugby",
+      badge: "Centres d’intérêt",
+      intro: "Le rugby est nouveau dans le CV. Dis-nous comment tu le pratiques pour le présenter de façon juste, sans en faire trop.",
       questions: [
-        { id: "sae", type: "radio", label: "As-tu déjà réalisé une SAE ou un projet tuteuré ?",
-          help: "Une SAE (situation d’apprentissage et d’évaluation) est un projet concret mené pendant le BUT, seul ou en groupe.",
-          options: ["Oui, un projet marquant", "Oui, plusieurs", "Pas encore", "Je ne sais pas ce qu’est une SAE"], other: false },
-        { id: "sae_titre", type: "text", label: "Intitulé du projet que tu veux mettre en avant",
-          placeholder: "Ex. : étude de marché sur les habitudes sportives des étudiants" },
-        { id: "sae_role", type: "textarea", label: "Quel était le sujet et ton rôle dans le groupe ?",
-          placeholder: "Sujet, nombre de personnes dans l’équipe, ce que tu as fait toi-même…" },
-        { id: "sae_resultat", type: "textarea", label: "Qu’as-tu produit ou réussi concrètement ?",
-          placeholder: "Ex. : questionnaire auprès de 40 personnes, dossier de 15 pages, présentation orale notée 15/20…" },
-        { id: "sae_outils", type: "text", label: "Quels outils ou logiciels as-tu utilisés pour ce projet ?",
-          placeholder: "Ex. : Excel, Canva, Google Forms, Word…" },
-        { id: "autres_projets_uni", type: "textarea", label: "Un autre projet universitaire à ajouter ? (facultatif)",
-          placeholder: "Ex. : journée portes ouvertes, forum des métiers, deuxième SAE… Une ou deux phrases suffisent." }
+        { id: "rugby_pratique", type: "radio", label: "Le rugby, tu le pratiques comment ?",
+          options: ["En club, en compétition", "En club, en loisir", "À l’université ou dans le cadre des cours", "Entre amis, de temps en temps", "Je suis surtout supporter"], other: true },
+        { id: "rugby_frequence", type: "text", label: "Depuis combien de temps, et à quelle fréquence ?",
+          placeholder: "Ex. : depuis 2 ans, 2 entraînements par semaine et un match le week-end" },
+        { id: "rugby_apports", type: "checkbox", label: "Qu’est-ce que le rugby t’apporte ou t’a apporté ?",
+          options: ["Esprit d’équipe", "Solidarité et entraide", "Discipline et rigueur", "Gestion de la pression", "Dépassement de soi", "Confiance en soi", "Condition physique"], other: true }
       ]
     },
     {
-      title: "Expériences professionnelles",
-      badge: "Grille · Expériences",
-      intro: "Uniquement ce que tu as vraiment fait. La durée et les tâches réelles rendent un CV crédible.",
+      title: "Tennis : 3 ou 4 ans ?",
+      badge: "Confirmation",
+      intro: "Ton CV d’origine indiquait 3 ans de compétition, ta première réponse 4 ans. On veut être exact avant d’envoyer le CV.",
       questions: [
-        { id: "deca_duree", type: "text", label: "Decathlon (janvier 2022) : combien de temps a duré ton stage, et dans quelle classe étais-tu ?",
-          placeholder: "Ex. : 1 semaine en classe de 3e" },
-        { id: "deca_taches", type: "checkbox", label: "Qu’as-tu réellement fait pendant ce stage ?",
-          options: ["Accueilli et orienté des clients", "Conseillé sur le choix d’une raquette", "Essayé une raquette avec un client", "Mis des produits en rayon", "Réalisé un réassortiment", "Étiqueté des produits", "Observé uniquement"], other: true },
-        { id: "deca_souvenir", type: "textarea", label: "Un moment ou un résultat dont tu te souviens ?",
-          placeholder: "Ex. : un client est reparti avec la raquette que je lui avais conseillée…" },
-        { id: "agri_duree", type: "text", label: "Cléder (août 2025) : combien de temps as-tu travaillé, et pour quel type d’exploitation ?",
-          placeholder: "Ex. : 3 semaines dans une exploitation maraîchère" },
-        { id: "agri_taches", type: "checkbox", label: "Quelles tâches as-tu accomplies ?",
-          options: ["Récolte", "Plantation ou semis", "Conditionnement ou emballage", "Conduite d’engins agricoles", "Entretien du matériel", "Nettoyage"], other: true },
-        { id: "agri_equipe", type: "textarea", label: "Une responsabilité ou un moment fort dans cette équipe ?",
-          placeholder: "Ex. : formé un nouveau saisonnier, tenu un rythme soutenu sous la pluie…" },
-        { id: "autres_experiences", type: "textarea", label: "D’autres expériences à ajouter ? (bénévolat, job, association…)",
-          placeholder: "Nom de l’organisation, dates, ce que tu as fait. Sinon, laisse vide." }
+        { id: "tennis_annees", type: "radio", label: "Qu’est-ce qui est exact ?",
+          options: ["4 ans de compétition en club", "3 ans de compétition, et 4 ans de pratique en club", "4 ans de pratique en club, sans compétition", "3 ans de compétition, sans autre pratique en club"], other: true },
+        { id: "tennis_periode", type: "text", label: "Sur quelles années, ou à quel âge ? (facultatif)",
+          placeholder: "Ex. : de 2021 à 2025, ou de mes 12 à 16 ans" }
       ]
     },
     {
-      title: "Projets personnels et sport",
-      badge: "Grille · Centres d’intérêt",
-      intro: "Les centres d’intérêt doivent être précis et montrer une compétence comportementale, pas seulement une liste de mots.",
+      title: "Autre chose ?",
+      badge: "Facultatif",
+      intro: "Une dernière ligne pour tout ce qui n’était pas dans le questionnaire : une précision sur la SAE, une autre expérience, un sport oublié…",
       questions: [
-        { id: "tennis_cadre", type: "text", label: "Tennis : combien d’années en compétition, et dans quel cadre ?",
-          placeholder: "Ex. : 3 ans de compétition en club, de 2021 à 2024" },
-        { id: "tennis_resultats", type: "text", label: "As-tu des résultats notables ? (classement, tournoi, championnat…)",
-          placeholder: "Ex. : classé 30/1, demi-finale de championnat… ou « pas de résultat particulier »" },
-        { id: "tennis_apports", type: "checkbox", label: "Qu’est-ce que la compétition t’a apporté ?",
-          options: ["Gestion de la pression", "Maîtrise des émotions", "Persévérance et goût de l’effort", "Discipline et régularité", "Esprit de compétition", "Capacité à rebondir après une défaite", "Esprit d’équipe"] },
-        { id: "badminton", type: "radio", label: "Badminton : quel est ton niveau de pratique ?",
-          options: ["Pratique de loisir occasionnelle", "Pratique régulière", "En club ou en compétition", "J’ai arrêté"], other: false },
-        { id: "musculation", type: "radio", label: "Musculation : à quelle fréquence t’entraînes-tu ?",
-          options: ["1 à 2 fois par semaine", "3 fois par semaine ou plus", "De façon irrégulière", "Je débute"], other: false },
-        { id: "autres_passions", type: "textarea", label: "Un autre projet personnel ou une passion à mettre en avant ?",
-          placeholder: "Ex. : cuisine, jeux vidéo en équipe, voyage, bénévolat… Une ou deux phrases suffisent." }
-      ]
-    },
-    {
-      title: "Compétences",
-      badge: "Grille · Domaines de compétence",
-      intro: "La grille sépare compétences commerciales, savoir-être, informatique et langues. Sois honnête sur les niveaux : on les reformulera.",
-      questions: [
-        { id: "anglais", type: "radio", label: "Anglais : quel est ton niveau, même approximatif ?",
-          help: "CECRL : A2 = phrases simples, B1 = se débrouiller, B2 = à l’aise dans la plupart des situations.",
-          options: ["A2 · je comprends des phrases simples", "B1 · je me débrouille à l’oral et à l’écrit", "B2 · je suis à l’aise dans la plupart des situations", "C1 ou plus", "Je ne sais pas"] },
-        { id: "espagnol", type: "radio", label: "Espagnol : quel est ton niveau, même approximatif ?",
-          options: ["A1 · quelques mots et phrases", "A2 · je comprends des phrases simples", "B1 · je me débrouille à l’oral et à l’écrit", "B2 ou plus", "Je ne sais pas"] },
-        { id: "outils", type: "checkbox", label: "Quels outils informatiques utilises-tu sans difficulté ?",
-          options: ["Word", "Excel", "PowerPoint", "Google Docs / Sheets", "Canva", "Outlook"], other: true },
-        { id: "excel", type: "radio", label: "Ton niveau sur Excel ?",
-          options: ["Notions : saisir et mettre en forme", "Intermédiaire : formules simples, tableaux, graphiques", "Avancé : tableaux croisés dynamiques, formules complexes", "Je ne l’utilise pas"] },
-        { id: "qualites", type: "textarea", label: "Cite deux qualités qu’on te reconnaît, avec un exemple concret pour chacune.",
-          placeholder: "Ex. : ponctuel — toujours à l’heure à l’entraînement ; patient — j’explique calmement quand on ne comprend pas." },
-        { id: "points_forts", type: "checkbox", label: "Tes points forts pour la vente et la relation client",
-          options: ["Écoute active", "Aisance à l’oral", "Argumentation", "Conseil et présentation d’un produit", "Fidélisation et suivi", "Travail en équipe", "Organisation", "Gestion d’un imprévu"] }
-      ]
-    },
-    {
-      title: "Infos pratiques",
-      badge: "Grille · État civil",
-      intro: "Des détails qui comptent aux yeux d’un recruteur et qui manquent peut-être encore au CV.",
-      questions: [
-        { id: "permis", type: "radio", label: "Permis B : où en es-tu ?",
-          options: ["En cours d’acquisition", "Obtenu", "Pas encore commencé"] },
-        { id: "photo", type: "radio", label: "As-tu une photo professionnelle récente à joindre ?",
-          options: ["Oui, prête à l’emploi", "Oui, mais à refaire", "Non"] },
-        { id: "divers", type: "textarea", label: "Autre chose à ajouter, ou point à éclaircir ?",
-          placeholder: "Facultatif : une information que tu veux voir figurer, ou un doute à lever." }
+        { id: "divers_complements", type: "textarea", label: "Un détail à ajouter ou à corriger ? (facultatif)",
+          placeholder: "Ex. : la SAE s’est déroulée au semestre 2, j’ai vendu les stylos devant l’IUT…" }
       ]
     }
   ];
@@ -463,7 +406,7 @@
   }
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
-  var STORAGE_KEY = "cv-antoine-questionnaire-v1";
+  var STORAGE_KEY = "cv-antoine-complements-v1";
 
   function storageGet() {
     try { var raw = window.localStorage.getItem(STORAGE_KEY); return raw ? JSON.parse(raw) : {}; }
@@ -641,8 +584,8 @@
   function buildMessage() {
     var lines = [];
     var answered = 0;
-    lines.push("*QUESTIONNAIRE CV — ANTOINE FEIL*");
-    lines.push("_Réponses pour compléter le CV_");
+    lines.push("*COMPLÉMENTS CV — ANTOINE FEIL*");
+    lines.push("_Réponses aux points à détailler_");
     lines.push("");
     SCHEMA.forEach(function (s) {
       lines.push("*" + s.n + ". " + s.title.toUpperCase() + "*");
