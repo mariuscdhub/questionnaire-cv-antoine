@@ -256,16 +256,16 @@
     <span class="eyebrow">Compléments CV · Antoine FEIL</span>
     <h1>Tes premières réponses sont dans le CV. <em>Aidons-le à aller plus loin.</em></h1>
     <p class="lead">
-      Pour le rendre plus complet et plus convaincant, il reste quelques précisions à apporter : le projet « Gérer une entreprise », le rugby et le tennis, mais aussi ton projet professionnel, des exemples concrets de tes points forts, tes outils et tes activités. Réponds avec tes mots, même en une phrase, et seulement à ce qui te parle.
+      Pour le rendre plus complet et plus convaincant, il reste quelques précisions à apporter : tes stages de l’année dernière, le projet « Gérer une entreprise », le rugby et le tennis, mais aussi ton projet professionnel, des exemples concrets de tes points forts, tes outils et tes activités. Réponds avec tes mots, même en une phrase, et seulement à ce qui te parle.
     </p>
     <div class="chips">
       <span class="chip">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        5 minutes environ
+        6 minutes environ
       </span>
       <span class="chip">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>
-        <span id="chipTotal">25 questions</span>
+        <span id="chipTotal">29 questions</span>
       </span>
       <span class="chip">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
@@ -296,7 +296,7 @@
   <div class="dock-inner">
     <div class="progress-box">
       <div class="progress-top">
-        <span class="progress-text" id="progressText"><b>0</b> / 25 réponses</span>
+        <span class="progress-text" id="progressText"><b>0</b> / 29 réponses</span>
         <span class="progress-hint" id="progressHint">Enregistrement automatique</span>
       </div>
       <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
@@ -337,6 +337,25 @@
      1. LES QUESTIONS (structure + textes)
      ============================================================ */
   var SCHEMA = [
+    {
+      title: "Tes stages de l’année dernière",
+      badge: "Expériences",
+      intro: "Tu as peut-être fait un ou plusieurs stages l’année dernière, notamment par le lycée. Ils manquent pour l’instant au CV : raconte-nous en quelques mots ce que tu as fait pour qu’on les ajoute.",
+      questions: [
+        { id: "stage_recent_cadre", type: "checkbox", label: "Quel(s) stage(s) as-tu faits l’année dernière (en Terminale ou depuis la rentrée) ?",
+          help: "Coche tout ce qui correspond ; tu donneras les noms des entreprises et les dates juste après.",
+          options: ["Stage via le lycée (dernière année avant le BUT)", "Stage dans le cadre du BUT ou de l’IUT", "Stage trouvé de mon côté (entreprise, association…)", "Aucun stage sur cette période"], other: true },
+        { id: "stage_recent_lieux", type: "textarea", label: "Quelle(s) entreprise(s), sur quelle période et combien de temps ?",
+          help: "Donne le nom de chaque entreprise (et la ville si tu t’en souviens), avec les dates et la durée.",
+          placeholder: "Ex. : entreprise X à Bordeaux, 2 semaines en février 2025 ; entreprise Y, 1 semaine en juin 2025…" },
+        { id: "stage_recent_missions", type: "checkbox", label: "Qu’as-tu fait concrètement pendant ce ou ces stages ?",
+          help: "Coche ce que tu as réellement fait, même si ce n’était qu’en observation.",
+          options: ["Accueil et orientation des clients ou des visiteurs", "Conseil client ou vente", "Encaissement", "Mise en rayon, réassort et rangement", "Préparation de commandes ou gestion de stock", "Saisie, classement ou tâches administratives", "Création de supports (affiches, tableaux, publications…)", "Prospection ou prise de contact (téléphone, mail, réseaux)", "Observation et découverte des métiers de l’entreprise"], other: true },
+        { id: "stage_recent_bilan", type: "textarea", label: "Qu’as-tu appris, ou quel moment t’a marqué ?",
+          help: "Une tâche dont tu es fier, un retour de ton tuteur, une difficulté surmontée : c’est ce qui donne du relief au CV.",
+          placeholder: "Ex. : j’ai aidé à préparer une commande, conseillé un client, découvert le fonctionnement d’une équipe…" }
+      ]
+    },
     {
       title: "Projet « Gérer une entreprise »",
       badge: "Projet universitaire",
@@ -534,7 +553,7 @@
     SCHEMA.forEach(function (s) {
       html += '<section class="card" aria-labelledby="sec-' + s.n + '">';
       html += '<div class="card-head">';
-      html += '<span class="sec-num" aria-hidden="true">0' + s.n + "</span>";
+      html += '<span class="sec-num" aria-hidden="true">' + (s.n < 10 ? "0" : "") + s.n + "</span>";
       html += '<div class="card-titles"><h2 id="sec-' + s.n + '">' + esc(s.title) + "</h2>";
       html += '<p class="sec-intro">' + esc(s.intro) + "</p></div>";
       html += '<span class="tag">' + esc(s.badge) + "</span>";
